@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".MainActivity">
+
+    <!-- Subtle radial ambient gold top glow (FastPush style) -->
+    <View
+        android:id="@+id/viewTopAmbientGlow"
+        android:layout_width="0dp"
+        android:layout_height="240dp"
+        android:background="@drawable/bg_top_ambient_glow"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Top-left header block (tappable to open Settings like FastPush) -->
+    <LinearLayout
+        android:id="@+id/layoutHeaderTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="12dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnSettings"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textAllCaps="true"
+            android:textColor="@color/goldMain"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-black"
+            android:letterSpacing="0.12"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="3dp">
+
+            <View
+                android:id="@+id/viewStatusDot"
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:background="@drawable/bg_status_dot_ready" />
+
+            <TextView
+                android:id="@+id/tvTargetSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="7dp"
+                android:text="@string/subtitle_not_configured"
+                android:textColor="@color/onSurfaceVariant"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Settings pill icon button (top-right) -->
+    <ImageButton
+        android:id="@+id/btnSettings"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:src="@drawable/ic_settings"
+        android:background="@drawable/bg_pill_chip"
+        android:contentDescription="@string/content_desc_settings"
+        android:scaleType="centerInside"
+        android:padding="10dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="18dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Glow behind wake button -->
+    <View
+        android:id="@+id/viewGlow"
+        android:layout_width="@dimen/glow_ring_width"
+        android:layout_height="@dimen/glow_ring_height"
+        android:background="@drawable/bg_glow_ring"
+        android:alpha="0.75"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Main WAKE button (Obsidian-Gold centerpiece) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnWake"
+        android:layout_width="@dimen/wake_button_width"
+        android:layout_height="@dimen/wake_button_height"
+        android:text="@string/wake"
+        android:textColor="@color/goldMain"
+        android:textSize="@dimen/wake_button_text_size"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-black"
+        android:letterSpacing="0.18"
+        android:gravity="center"
+        android:elevation="14dp"
+        android:stateListAnimator="@null"
+        app:backgroundTint="@null"
+        android:background="@drawable/bg_wake_button"
+        app:cornerRadius="26dp"
+        app:rippleColor="@color/ripple"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Status telemetry text (centered below button, FastPush telemetry style) -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/status_ready"
+        android:textAllCaps="true"
+        android:textColor="@color/onSurfaceVariant"
+        android:textSize="13sp"
+        android:fontFamily="sans-serif-light"
+        android:letterSpacing="0.14"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnWake" />
+
+    <!-- Bottom-left: Version -->
+    <TextView
+        android:id="@+id/tvVersion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/textDim"
+        android:textSize="11sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.08"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="18dp"
+        tools:text="v1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Bottom-right: Last wake timestamp -->
+    <TextView
+        android:id="@+id/tvLastWake"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/onSurfaceVariant"
+        android:textSize="11sp"
+        android:fontFamily="sans-serif-light"
+        android:letterSpacing="0.1"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="18dp"
+        tools:text="LAST WAKE · 14:32"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

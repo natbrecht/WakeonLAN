@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FastPush Obsidian-Gold Palette -->
+    <color name="background">#FF000000</color>
+    <color name="launcherBackground">#FF050401</color>
+    <color name="surface">#FF0C0A05</color>
+    <color name="surfaceVariant">#FF141007</color>
+    <color name="surfaceSelected">#FF261E0A</color>
+    <color name="surfaceTrack">#FF1A1505</color>
+
+    <!-- Metallic Gold Stops -->
+    <color name="goldLight">#FFFFF3B0</color>
+    <color name="goldMain">#FFFFD700</color>
+    <color name="goldDeep">#FFE6B422</color>
+    <color name="goldDark">#FFB8860B</color>
+
+    <!-- Semantic / Theme Mappings -->
+    <color name="primary">#FFFFD700</color>
+    <color name="primaryDark">#FFB8860B</color>
+    <color name="primaryContainer">#FF261E0A</color>
+    <color name="onPrimary">#FF0A0700</color>
+    <color name="onBackground">#FFFFF9E6</color>
+    <color name="onSurface">#FFFFF9E6</color>
+    <color name="onSurfaceVariant">#FFA69363</color>
+    <color name="textDim">#FF6B5D3B</color>
+    <color name="outline">#FF6B5D3B</color>
+    <color name="borderGold">#80E6B422</color>
+    <color name="borderGoldSubtle">#59B8860B</color>
+
+    <!-- Status & Interactive -->
+    <color name="statusSuccess">#FFFFD700</color>
+    <color name="statusError">#FFE57373</color>
+    <color name="ripple">#33FFD700</color>
+    <color name="wakeButtonGradientStart">#FFFFF3B0</color>
+    <color name="wakeButtonGradientEnd">#FFB8860B</color>
+    <color name="wakeButtonGlow">#38FFD700</color>
+</resources>
